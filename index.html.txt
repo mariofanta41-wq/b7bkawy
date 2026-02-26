@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Liza ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Cairo', sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* قلوب خلفية */
+.heart{
+    position:fixed;
+    animation:float 7s linear infinite;
+    opacity:0.7;
+}
+@keyframes float{
+    0%{transform:translateY(100vh) scale(.6);}
+    100%{transform:translateY(-10vh) scale(1.2);}
+}
+
+/* كارت عام */
+.card{
+    width:95%;
+    max-width:420px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(20px);
+    border-radius:25px;
+    padding:30px 20px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+/* لوجين */
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    margin-top:15px;
+    text-align:center;
+    font-size:16px;
+}
+button{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border:none;
+    border-radius:20px;
+    background:#ff2e63;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+button:hover{background:#e0004d;}
+
+.gallery{display:none;}
+
+h1{font-size:22px;margin-bottom:10px;}
+.message{
+    font-size:16px;
+    min-height:60px;
+    margin:15px 0;
+}
+
+/* صور */
+.images{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+.images img{
+    width:100%;
+    border-radius:15px;
+    object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="login">
+    <h2>المكان ده معمول مخصوص لليزا ❤️</h2>
+    <input type="password" id="password" placeholder="اكتب الباسورد">
+    <button onclick="checkPassword()">دخول</button>
+</div>
+
+<div class="card gallery" id="gallery">
+    <h1>ليزا ❤️ أحلى قرار في حياتي</h1>
+    <div class="message" id="loveMessage"></div>
+
+    <div class="images">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+    </div>
+
+    <iframe width="0" height="0"
+    src="https://www.youtube.com/embed/VIDEO_ID=hBmaUbcP3q0&list=RDhBmaUbcP3q0&index=2"
+    allow="autoplay">
+    </iframe>
+</div>
+
+<script>
+function checkPassword(){
+    if(document.getElementById("password").value==="2582004"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("gallery").style.display="block";
+        startTyping();
+        document.body.style.overflow="auto";
+    }else{
+        alert("غلط 😏");
+    }
+}
+
+var text="ليزا ❤️ وجودك في حياتي نعمة كبيرة… انتي أمان وراحة و أحلى قرار خدته ❤️";
+var i=0;
+function startTyping(){
+    function type(){
+        if(i<text.length){
+            document.getElementById("loveMessage").innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(type,50);
+        }
+    }
+    type();
+}
+
+setInterval(function(){
+    var heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),7000);
+},600);
+</script>
+
+</body>
+</html>
